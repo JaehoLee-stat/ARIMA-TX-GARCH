@@ -256,7 +256,7 @@ def calculate_garch_metrics(eps_hat, fitted_result):
     mae = float(np.mean(np.abs(variance_error)))
     rmse = float(np.sqrt(mse))
     hmae = float(np.mean(np.abs(rv / hv - 1.0)))
-    qlike = float(np.mean(np.log(hv) + rv / hv))
+    qlike = float(np.mean(rv / hv - np.log(hv)))
 
     return pd.Series(
         {
