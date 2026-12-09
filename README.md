@@ -19,8 +19,6 @@ Data are **not included** because redistribution permission has not been establi
 
 The original EUA file uses month/day/year dates; Brent uses year.month.day dates. If a download uses `Price` for the closing-price column, supply the historical schema with that column named `Close`.
 
-Each notebook independently reads the inputs, parses and sorts dates, converts numeric columns, aligns to the **union** of dates, linearly interpolates, and forward/backward fills. The historical inputs produce 1551 aligned prices and 1550 first differences. Do not substitute an inner join. Outlier interpolation belongs only to the supplementary sensitivity analysis.
-
 ## Files
 
 | File | Role |
