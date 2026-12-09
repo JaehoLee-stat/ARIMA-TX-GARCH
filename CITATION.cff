@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it and the associated paper."
+
+title: "ARIMA-TX-GARCH: Replication Code"
+type: software
+
+authors:
+  - family-names: Lee
+    given-names: Jaeho
+    affiliation: Gachon University
+
+  - family-names: Hwang
+    given-names: Eunju
+    affiliation: Gachon University
+
+version: "1.0.0"
+
+keywords:
+  - ARIMA
+  - GARCH
+  - Time series forecasting
+  - Correlation threshold
+  - Threshold exogenous variable
+  - Weighted least squares estimation
+  - European Union Allowance futures
