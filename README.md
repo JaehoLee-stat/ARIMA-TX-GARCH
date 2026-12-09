@@ -3,6 +3,23 @@
 **Paper:** Modeling and forecasting for European Carbon Emission Allowance futures by time-series models: Optimal correlation-threshold and exogenous variable approach  
 **Journal:** Applied Stochastic Models in Business and Industry
 
+## Data
+
+Daily EUA and Brent futures prices, **2019-01-02 to 2024-12-31**:
+
+- [EUA historical data](https://www.investing.com/commodities/carbon-emissions-historical-data)
+- [Brent historical data](https://www.investing.com/commodities/brent-oil-historical-data)
+
+Data are **not included** because redistribution permission has not been established. Obtain the data under the provider's applicable terms and confirm the historical instrument/contract-series definition. Place the following CSV files beside the notebooks:
+
+| Filename | Required columns | Historical input rows |
+| --- | --- | ---: |
+| EU_Carbon Emissions Futures Historical Data_sort.csv | Date, Close | 1544 |
+| Brent_futures_Historical Data_sort.csv | Date, Close | 1550 |
+
+The original EUA file uses month/day/year dates; Brent uses year.month.day dates. If a download uses `Price` for the closing-price column, supply the historical schema with that column named `Close`.
+
+
 ## Files
 
 | File | Role |
