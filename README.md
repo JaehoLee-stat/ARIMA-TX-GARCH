@@ -3,8 +3,6 @@
 **Paper:** Modeling and forecasting for European Carbon Emission Allowance futures by time-series models: Optimal correlation-threshold and exogenous variable approach  
 **Journal:** Applied Stochastic Models in Business and Industry
 
-Selected research code for the supplied revision manuscript and supplementary analysis. This collection retains the original statistical calculations and parameter settings, with unused code, comments and duplicate plots removed. Computation runs sequentially, with native numerical libraries limited to one thread.
-
 ## Data
 
 Daily EUA and Brent futures prices, **2019-01-02 to 2024-12-31**:
@@ -45,14 +43,3 @@ Notebook metadata identifies the original source cells and their positions in Gi
 ## Environment
 
 The limited execution checks used **Python 3.9.6**, with NumPy 1.26.4, pandas 2.3.3, SciPy 1.13.1, matplotlib 3.9.4, statsmodels 0.14.5, arch 7.2.0, pmdarima 2.0.4, scikit-learn 1.6.1, JupyterLab 4.4.3 and nbformat 5.10.4. `threadpoolctl` 3.6.0 is also required to limit native numerical threads. These are the checked environment's versions, not a claim about every historical run. Python 3.13 execution was not validated.
-
-## Running
-
-Start JupyterLab in this folder (`python -m jupyterlab`). Keep all Python modules beside the notebooks, use a fresh kernel for each notebook, and work through 01 to 05. The data overview plots appear only in 01; later notebooks retain the input preparation needed for independent execution.
-
-- **Notebook 02's grid-search cell is active and expensive.** It retains ell=100,...,500 and rho0=-0.30,...,0.50 in steps of 0.01, with the original feasibility restriction. It writes `final_1_grid_eua_ALL.csv` and the original per-estimator CSVs for the subsequent summaries and plots. No cached results are supplied. To inspect fixed-pair fits only, skip the grid/search-summary and optimization-plot sections.
-- Notebook 04 retains windows 200,225,...,1250 and alpha=0.05,0.20. All 15 variants run sequentially. The full run can take a long time; its table and plot cells use the in-memory `forecast_results` dictionary.
-- Plotting uses relative paths; required output directories are created by the relevant code. No generated result or figure files are distributed.
-- The original ADF significance setting, AutoARIMA arguments, residual-evaluation cutoffs and separate main/supplementary QLIKE formulas are retained. Their interpretation must be reconciled with the manuscript before claiming complete numerical reproduction.
-
-Limited execution checks passed for preprocessing, plots, fixed-pair fits and diagnostics. At (ell,rho0)=(117,0.17), all six MLE/OLSE/WLSE fit metrics matched the original stored grid rows exactly. All 15 forecast variants ran sequentially at m=750 and alpha=0.05 (800 one-step forecasts each); all nine evaluated metrics matched the original saved notebook values to six decimal places. Optimization summaries and plots were checked using the original stored grid results. The full grid search, full forecasting window/alpha range and output-file writing were not executed. Validation read original inputs/results in place with file output disabled; no data or executed outputs are included. Complete end-to-end manuscript reproduction is not claimed.
